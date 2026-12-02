@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El dolor que la medicina normalizó | Especial Periodístico Habitar(se)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #ffede0;
+            --cream-deep: #f5dccb;
+            --paper: #fffaf7;
+            --ink: #572c0e;
+            --ink-soft: #964915;
+            --pink: #ff66c4;
+            --coral: #ff5757;
+            --line: rgba(150, 73, 21, 0.2);
+            --line-strong: rgba(87, 44, 14, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.85;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--pink);
+            color: var(--paper);
+        }
+
+        /* BARRA DE LECTURA CONTINUA */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(150, 73, 21, 0.12);
+            z-index: 300;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink), var(--coral));
+            transition: width 0.08s linear;
+        }
+
+        /* CABECERA EDITORIAL MINIMALISTA */
+        header {
+            position: fixed;
+            top: 3px;
+            left: 0;
+            width: 100%;
+            z-index: 250;
+            background: rgba(255, 250, 247, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            transition: transform 0.35s ease;
+        }
+
+        .header-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .masthead {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: -0.03em;
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        .masthead span {
+            color: var(--coral);
+        }
+
+        .chapter-nav {
+            display: flex;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+        }
+
+        .chapter-nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            opacity: 0.72;
+            transition: opacity 0.2s, color 0.2s;
+        }
+
+        .chapter-nav a:hover,
+        .chapter-nav a.active {
+            opacity: 1;
+            color: var(--coral);
+        }
+
+        /* PORTADA CINEMATOGRÁFICA DE APERTURA */
+        .opening-stage {
+            min-height: 100vh;
+            padding: 7.5rem 2rem 4rem;
+            background-color: var(--paper);
+            border-bottom: 1.5px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .opening-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .main-headline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            color: var(--ink);
+            margin-bottom: 1.4rem;
+        }
+
+        .main-headline em {
+            font-style: normal;
+            color: var(--pink);
+        }
+
+        .lead-standfirst {
+            font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+            line-height: 1.68;
+            color: var(--ink-soft);
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--coral);
+            padding-left: 1.2rem;
+        }
+
+        .byline-strip {
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .byline-strip strong {
+            color: var(--ink);
+        }
+
+        /* FOTOGRAFÍAS EDITORIALES SIN "FIGURA" Y CON CRÉDITO CHIQUITO */
+        .editorial-photo {
+            margin: 0;
+        }
+
+        .editorial-photo .img-crop {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 6px;
+            background-color: var(--cream-deep);
+        }
+
+        .editorial-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .editorial-photo:hover img {
+            transform: scale(1.025);
+        }
+
+        .editorial-photo figcaption {
+            margin-top: 0.65rem;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+        .photo-credit {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.03em;
+            color: var(--ink-soft);
+            opacity: 0.85;
+        }
+
+        /* ANIMACIONES AL HACER SCROLL (REVEAL) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* COLUMNA DE CRÓNICA LITERARIA */
+        .narrative-band {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 5.5rem 1.75rem;
+        }
+
+        .narrative-band p {
+            font-size: 1.1rem;
+            line-height: 1.92;
+            margin-bottom: 1.7rem;
+            color: var(--ink);
+        }
+
+        .dropcap::first-letter {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 4rem;
+            float: left;
+            line-height: 0.82;
+            padding-right: 0.8rem;
+            padding-top: 0.25rem;
+            color: var(--coral);
+        }
+
+        .section-roman {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--pink);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .narrative-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.8rem, 3.6vw, 2.65rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin-bottom: 1.8rem;
+        }
+
+        /* ENSAYO FOTOGRÁFICO DE DOS COLUMNAS ASIMÉTRICAS */
+        .photo-essay-wide {
+            max-width: 1140px;
+            margin: 1rem auto 4.5rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 2.5rem;
+            align-items: end;
+        }
+
+        .photo-essay-wide .tall-img {
+            height: 500px;
+        }
+
+        .photo-essay-wide .side-img {
+            height: 360px;
+        }
+
+        /* ESCENARIO DE SCROLLYTELLING CON PANEL FIJO (STICKY DATA STAGE) */
+        .scrolly-wrapper {
+            background-color: var(--paper);
+            border-top: 1.5px solid var(--line);
+            border-bottom: 1.5px solid var(--line);
+            padding: 5rem 2rem;
+        }
+
+        .scrolly-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .scrolly-sticky-graphic {
+            position: sticky;
+            top: 6.5rem;
+            background-color: var(--cream);
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            padding: 2.8rem 2.5rem;
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.4s ease;
+        }
+
+        .sticky-kicker {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+
+        .sticky-big-figure {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.6rem, 6.5vw, 5.8rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            color: var(--ink);
+            margin: 1rem 0 0.75rem;
+            transition: transform 0.35s ease, color 0.35s ease;
+        }
+
+        .sticky-big-figure.accent-pink {
+            color: var(--pink);
+        }
+
+        .sticky-big-figure.accent-coral {
+            color: var(--coral);
+        }
+
+        .sticky-headline {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.35;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .sticky-bar-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--paper);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .sticky-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--coral));
+            transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sticky-source {
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            border-top: 1px solid var(--line);
+            padding-top: 0.85rem;
+        }
+
+        .scrolly-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 45vh;
+            padding: 12vh 0 22vh;
+        }
+
+        .scrolly-step {
+            background-color: var(--paper);
+            border-left: 3px solid var(--line-strong);
+            padding: 1.8rem 2rem;
+            transition: border-color 0.35s ease, opacity 0.35s ease;
+            opacity: 0.45;
+        }
+
+        .scrolly-step.is-active {
+            border-left-color: var(--coral);
+            opacity: 1;
+        }
+
+        .scrolly-step h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.22rem;
+            color: var(--ink);
+            margin-bottom: 0.65rem;
+        }
+
+        .scrolly-step p {
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: var(--ink);
+        }
+
+        /* CRONOLOGÍA EDITORIAL VERTICAL (LEY VS CONSULTA) */
+        .timeline-editorial {
+            margin: 3rem 0;
+            border-left: 2px solid var(--pink);
+            padding-left: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.4rem;
+        }
+
+        .timeline-node {
+            position: relative;
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -2.42rem;
+            top: 0.35rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--coral);
+            border: 3px solid var(--cream);
+        }
+
+        .timeline-date {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--coral);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-node h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.12rem;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-node p {
+            font-size: 0.98rem !important;
+            line-height: 1.72 !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* CITA DE TESTIMONIO CON RESPIRACIÓN EDITORIAL */
+        .voice-pullquote {
+            max-width: 860px;
+            margin: 4rem auto;
+            padding: 3rem 2.5rem;
+            background-color: var(--paper);
+            border-top: 2px solid var(--pink);
+            border-bottom: 2px solid var(--coral);
+            text-align: center;
+        }
+
+        .voice-pullquote blockquote {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            line-height: 1.45;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .voice-pullquote cite {
+            font-style: normal;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        /* BLOQUES MULTIMEDIA INTEGRADOS (PODCAST, ENTREVISTA, ANÁLISIS) */
+        .media-feature {
+            max-width: 880px;
+            margin: 3.5rem auto;
+            padding: 0 2rem;
+        }
+
+        .media-strip {
+            background-color: var(--paper);
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            padding: 2rem 2.2rem;
+        }
+
+        .media-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--pink);
+            display: block;
+            margin-bottom: 0.45rem;
+        }
+
+        .media-strip h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.38rem;
+            line-height: 1.28;
+            color: var(--ink);
+            margin-bottom: 0.6rem;
+        }
+
+        .media-strip p.desc {
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            margin-bottom: 1.3rem;
+        }
+
+        .embed-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--cream-deep);
+            margin-bottom: 1rem;
+        }
+
+        .embed-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .media-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.84rem;
+        }
+
+        .media-actions a {
+            color: var(--coral);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .transcript-toggle {
+            background: none;
+            border: 1.5px solid var(--ink-soft);
+            border-radius: 999px;
+            padding: 0.4rem 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.76rem;
+            color: var(--ink);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .transcript-toggle:hover {
+            border-color: var(--pink);
+            color: var(--coral);
+        }
+
+        .transcript-content {
+            display: none;
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.94rem;
+            line-height: 1.78;
+        }
+
+        .transcript-content.open {
+            display: block;
+        }
+
+        .transcript-content p {
+            margin-bottom: 0.9rem;
+        }
+
+        /* CUATRO EJES EDITORIALES */
+        .pillars-list {
+            margin: 2.5rem 0;
+            border-top: 1.5px solid var(--line-strong);
+        }
+
+        .pillar-row {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 54px 1fr;
+            gap: 1rem;
+            align-items: baseline;
+        }
+
+        .pillar-num {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            color: var(--pink);
+        }
+
+        .pillar-row h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .pillar-row p {
+            font-size: 0.98rem !important;
+            line-height: 1.72 !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* FUENTES VERIFICADAS EN APA 7 */
+        .sources-section {
+            background-color: var(--paper);
+            border-top: 1.5px solid var(--line);
+            padding: 4.5rem 2rem;
+        }
+
+        .sources-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .sources-inner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .sources-inner p.note {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .apa-refs {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .apa-refs li {
+            font-size: 0.86rem;
+            line-height: 1.65;
+            padding-left: 1.5rem;
+            text-indent: -1.5rem;
+            color: var(--ink);
+        }
+
+        .apa-refs a {
+            color: var(--ink-soft);
+            word-break: break-all;
+            text-decoration: underline;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: var(--ink);
+            color: var(--cream);
+            padding: 3rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-grid h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--pink);
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            font-size: 0.84rem;
+            color: rgba(255, 237, 224, 0.86);
+            line-height: 1.6;
+        }
+
+        .footer-grid a {
+            display: block;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .opening-grid,
+            .photo-essay-wide,
+            .scrolly-container {
+                grid-template-columns: 1fr;
+            }
+            .scrolly-sticky-graphic {
+                position: relative;
+                top: 0;
+                min-height: auto;
+            }
+            .scrolly-steps {
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+            .scrolly-step {
+                opacity: 1;
+            }
+            .photo-essay-wide .tall-img,
+            .photo-essay-wide .side-img {
+                height: 300px;
+            }
+            .chapter-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <header>
+        <div class="header-bar">
+            <a href="#apertura" class="masthead">habitar<span>(se)</span></a>
+            <nav class="chapter-nav">
+                <a href="#la-espera">La espera</a>
+                <a href="#cifras-minsa">El subregistro</a>
+                <a href="#ley-consulta">La ley y el cuerpo</a>
+                <a href="#voces-reales">Testimonios</a>
+                <a href="#horizonte">Propuestas</a>
+                <a href="#bibliografia">Fuentes</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- APERTURA EDITORIAL -->
+    <section id="apertura" class="opening-stage">
+        <div class="opening-grid">
+            <div>
+                <span class="eyebrow">Especial Periodístico • Salud Pública en el Perú</span>
+                <h1 class="main-headline">El dolor que la medicina <em>normalizó</em></h1>
+                <p class="lead-standfirst">
+                    Durante todo 2025, un hospital público de Lima atendió 14,240 consultas gineco-obstétricas, pero apenas codificó 171 por endometriosis y ninguna en menores de veinte años. Detrás de cada expediente ausente hay mujeres que aprendieron a convivir con un dolor incapacitante porque en consulta les dijeron que era normal.
+                </p>
+                <div class="byline-strip">
+                    <span>Por <strong>Claudia Karolina García Ccolque</strong></span>
+                    <span>Lima, Perú • 2026</span>
+                    <span>Taller de Periodismo Especializado</span>
+                </div>
+            </div>
+
+            <figure class="editorial-photo">
+                <div class="img-crop" style="height: 460px;">
+                    <img src="https://cuerpomedicorebagliati.org.pe/wp-content/uploads/2026/04/cuerpomedicorebagliati-nosotros-imagen-burbuja-info.png" alt="Fachada del Hospital Nacional Edgardo Rebagliati Martins en Lima">
+                </div>
+                <figcaption>
+                    En los grandes complejos hospitalarios de Lima, las citas para especialidades ginecológicas y exámenes de diagnóstico diferenciado pueden extenderse por meses, prolongando la espera de quienes conviven con dolor pélvico crónico.
+                    <span class="photo-credit">Foto: Cuerpo Médico Hospital Rebagliati — cuerpomedicorebagliati.org.pe</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ACTO I: CRÓNICA HUMANA -->
+    <section id="la-espera" class="narrative-band reveal">
+        <span class="section-roman">I. La escena que se repite</span>
+        <h2 class="narrative-title">Aprender a callar lo que duele frente al escritorio médico</h2>
+
+        <p class="dropcap">
+            A las seis de la mañana, cuando el aire húmedo de Lima todavía envuelve las rejas de los hospitales públicos, decenas de mujeres hacen fila sosteniendo fólderes con órdenes de referencia, ecografías previas y recetas arrugadas. Muchas comparten un mismo itinerario: el dolor pélvico que las obliga a faltar a clases o al trabajo, los sangrados abundantes que se atribuyen al cansancio y una frase que se repite de consultorio en consultorio como diagnóstico definitivo: <em>«La regla siempre duele, tómate un analgésico y baja el estrés»</em>.
+        </p>
+
+        <p>
+            En la literatura médica internacional, ese fenómeno tiene nombre propio desde hace más de tres décadas: el <strong>síndrome de Yentl</strong>. Describe la desigualdad clínica por la cual los síntomas de las mujeres son subestimados, psicologizados o diagnosticados años más tarde que los de los hombres porque la medicina tomó históricamente el cuerpo masculino como estándar universal. En el Perú, esa brecha no solo se siente en la camilla ginecológica: también deja huella en los registros oficiales del Estado.
+        </p>
+    </section>
+
+    <!-- ENSAYO FOTOGRÁFICO CON LEYENDAS NARRATIVAS Y CRÉDITOS CHIQUITOS -->
+    <div class="photo-essay-wide reveal">
+        <figure class="editorial-photo">
+            <div class="img-crop tall-img">
+                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=85" alt="Mujer conversando con especialista durante una consulta médica">
+            </div>
+            <figcaption>
+                La escucha activa en consulta sigue siendo una excepción. Pacientes entrevistadas coinciden en que reciben anticonceptivos hormonales sin análisis previos ni explicación sobre sus efectos a largo plazo.
+                <span class="photo-credit">Foto: Archivo documental de consulta médica</span>
+            </figcaption>
+        </figure>
+
+        <figure class="editorial-photo">
+            <div class="img-crop side-img">
+                <img src="https://cdn.www.gob.pe/uploads/document/file/1474668/MINISTERIO%20DE%20SALUD.JPG.jpeg.jpeg" alt="Sede central del Ministerio de Salud del Perú en Jesús María, Lima">
+            </div>
+            <figcaption>
+                Sede central del Ministerio de Salud (Minsa), en Jesús María. La entidad aprobó recién en 2025 la norma técnica para el diagnóstico temprano de la endometriosis, más de dos años después de promulgarse la ley.
+                <span class="photo-credit">Foto: Ministerio de Salud — Gob.pe</span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <!-- ACTO II: SCROLLYTELLING DE DATOS VERIFICADOS -->
+    <section id="cifras-minsa" class="scrolly-wrapper">
+        <div class="scrolly-container">
+            <!-- PANEL FIJO QUE CAMBIA AL HACER SCROLL -->
+            <div class="scrolly-sticky-graphic" id="sticky-data-card">
+                <div>
+                    <span class="sticky-kicker" id="sticky-kicker">Registro HIS MINSA • Consulta Externa 2025</span>
+                    <div class="sticky-big-figure" id="sticky-number">14,240</div>
+                    <h3 class="sticky-headline" id="sticky-title">Atenciones gineco-obstétricas totales registradas en un hospital público de Lima durante todo 2025.</h3>
+                </div>
+                <div>
+                    <div class="sticky-bar-track">
+                        <div class="sticky-bar-fill" id="sticky-bar" style="width: 100%;"></div>
+                    </div>
+                    <p class="sticky-source" id="sticky-source">
+                        Fuente: Oficina de Estadística e Informática (HIS MINSA, periodo enero–diciembre 2025).
+                    </p>
+                </div>
+            </div>
+
+            <!-- PASOS NARRATIVOS QUE ACTIVAN LOS DATOS AL SCROLLEAR -->
+            <div class="scrolly-steps">
+                <div class="scrolly-step is-active"
+                     data-kicker="Registro HIS MINSA • Consulta Externa 2025"
+                     data-number="14,240"
+                     data-color=""
+                     data-title="Atenciones gineco-obstétricas totales registradas en un hospital público de Lima durante todo 2025."
+                     data-bar="100%"
+                     data-source="Fuente: Oficina de Estadística e Informática (HIS MINSA, periodo enero–diciembre 2025).">
+                    <h3>El universo de la consulta hospitalaria</h3>
+                    <p>
+                        Cuando se auditan los reportes oficiales de morbilidad en consulta externa de un hospital público limeño durante todo el año 2025, el volumen de atención gineco-obstétrica supera las catorce mil consultas. Sin embargo, al buscar las patologías crónicas que más afectan la calidad de vida menstrual, las cifras se vuelven casi invisibles.
+                    </p>
+                </div>
+
+                <div class="scrolly-step"
+                     data-kicker="Código CIE-10: N800 • Endometriosis del útero"
+                     data-number="1,20 %"
+                     data-color="accent-pink"
+                     data-title="Solo 171 atenciones por endometriosis del útero (y 174 por síndrome de ovario poliquístico, 1,22 %) en todo el año."
+                     data-bar="12%"
+                     data-source="Fuente: Estadísticas médicas HIS MINSA 2025 — Códigos CIE-10 N800 y E282.">
+                    <h3>Una huella mínima en los expedientes</h3>
+                    <p>
+                        Pese a que la Organización Mundial de la Salud estima que la endometriosis afecta aproximadamente al 10 % de las mujeres y niñas en edad reproductiva, en el registro hospitalario apenas representa el 1,20 % de las atenciones (171 casos), una proporción casi idéntica a la del síndrome de ovario poliquístico (174 atenciones; 1,22 %).
+                    </p>
+                </div>
+
+                <div class="scrolly-step"
+                     data-kicker="Subregistro juvenil • Menores de 20 años"
+                     data-number="0 casos"
+                     data-color="accent-coral"
+                     data-title="Ninguna atención codificada por endometriosis antes de los 20 años durante todo el periodo 2025."
+                     data-bar="3%"
+                     data-source="Fuente: Desagregación por grupo etario, Consulta Externa HIS MINSA 2025.">
+                    <h3>El silencio estadístico en la adolescencia</h3>
+                    <p>
+                        El hallazgo más revelador aparece al cruzar los diagnósticos por edad: cero atenciones por endometriosis en adolescentes y jóvenes menores de veinte años. Aunque los síntomas suelen debutar con las primeras menstruaciones, el sistema público recién empieza a nombrar la enfermedad en la adultez joven.
+                    </p>
+                </div>
+
+                <div class="scrolly-step"
+                     data-kicker="Brecha oncológica • Ministerio de Salud e INEI"
+                     data-number="7 muertes"
+                     data-color="accent-coral"
+                     data-title="Siete mujeres mueren cada día por cáncer de cuello uterino en el Perú, y solo 15 % accedió a mamografía."
+                     data-bar="15%"
+                     data-source="Fuentes: Reportes epidemiológicos del Minsa (2026) y encuesta ENDES del INEI.">
+                    <h3>Cuando llegar tarde cuesta la vida</h3>
+                    <p>
+                        La misma deuda preventiva se repite en el cáncer femenino: cada día se diagnostican 13 casos nuevos de cáncer de cuello uterino en el país (4,800 al año) y fallecen siete mujeres, con mayor impacto en regiones amazónicas como Loreto, Ucayali y Madre de Dios. En paralelo, según el INEI, apenas el 15 % de mujeres de 40 a 69 años se realizó una mamografía en los últimos dos años.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTO III: LA LEY VS EL CONSULTORIO -->
+    <section id="ley-consulta" class="narrative-band reveal">
+        <span class="section-roman">II. Entre el papel y la camilla</span>
+        <h2 class="narrative-title">Una ley aprobada sin registro nacional y una promesa en marcha</h2>
+
+        <p>
+            El vacío de datos que muestran los reportes hospitalarios tiene explicación política. En junio de 2023, durante el debate parlamentario del <strong>Proyecto de Ley 4586/2022-CR</strong>, se reconoció públicamente en el Congreso que el Perú no contaba con un registro nacional de pacientes con endometriosis y que el Estado dependía únicamente de estimaciones internacionales. Aunque en julio de 2023 se promulgó la <strong>Ley N.° 31868</strong> —que obliga a establecimientos públicos y privados a garantizar el diagnóstico y tratamiento temprano—, el reglamento técnico tardó más de dos años en ver la luz.
+        </p>
+
+        <div class="timeline-editorial">
+            <div class="timeline-node reveal">
+                <span class="timeline-date">Diciembre de 2020 • Defensoría del Pueblo</span>
+                <h4>El informe que nombró la violencia obstétrica</h4>
+                <p>Mediante el Informe de Adjuntía N.° 023-2020-DP/ADM, la Defensoría documentó cómo la desestimación del dolor femenino, el trato vertical y la falta de consentimiento informado vulneran derechos en los servicios gineco-obstétricos del Perú.</p>
+            </div>
+            <div class="timeline-node reveal">
+                <span class="timeline-date">Agosto de 2022 • Guía Clínica de EsSalud</span>
+                <h4>Criterios técnicos para la seguridad social</h4>
+                <p>El Instituto de Evaluación de Tecnologías en Salud e Investigación (IETSI) publicó la guía clínica para endometriosis sintomática, pero en la práctica hospitalaria las citas especializadas siguen demorando hasta cinco meses.</p>
+            </div>
+            <div class="timeline-node reveal">
+                <span class="timeline-date">Julio de 2023 • Ley N.° 31868</span>
+                <h4>Obligatoriedad legal sin base de datos consolidada</h4>
+                <p>El Congreso aprobó la ley que declara de interés nacional la atención temprana de la endometriosis, aunque la implementación efectiva quedó sujeta a la reglamentación del Ministerio de Salud.</p>
+            </div>
+            <div class="timeline-node reveal">
+                <span class="timeline-date">2025 – 26 de marzo de 2026 • RM N.° 665-2025-MINSA</span>
+                <h4>La promesa de que el dolor dejará de ser normalizado</h4>
+                <p>Tras aprobar la Norma Técnica de Salud N.° 236-MINSA/DGIESP-2025, el Minsa anunció oficialmente en marzo de 2026 que el nuevo protocolo busca erradicar la normalización del dolor menstrual en los centros de salud.</p>
+            </div>
+        </div>
+
+        <p>
+            Mientras los protocolos tardan en aterrizar en los establecimientos de primer nivel, la falta de tiempo en consulta y la ausencia de un enfoque integral siguen trasladando el costo físico y emocional hacia las propias pacientes, quienes muchas veces reciben tratamientos hormonales estandarizados sin estudios previos que respalden el diagnóstico.
+        </p>
+    </section>
+
+    <!-- BLOQUE MULTIMEDIA: PODCAST CUERPO Y FRECUENCIA -->
+    <div class="media-feature reveal">
+        <div class="media-strip">
+            <span class="media-label">Audio Periodismo • Episodio 1</span>
+            <h3>Podcast «Cuerpo y Frecuencia»: La normalización del dolor y el Síndrome de Yentl</h3>
+            <p class="desc">
+                Conducido por Claudia Karolina García Ccolque. Un recorrido sonoro por las historias detrás de las estadísticas, el sesgo en la atención primaria y tres herramientas concretas para defender tu autonomía en consulta médica.
+            </p>
+            <div class="embed-box">
+                <iframe src="https://www.youtube-nocookie.com/embed/CMhn-pYuMdI" title="Podcast Cuerpo y Frecuencia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="media-actions">
+                <span>Pieza sonora vinculada al especial <strong>Habitar(se)</strong></span>
+                <a href="https://youtu.be/CMhn-pYuMdI" target="_blank" rel="noopener noreferrer">Abrir enlace oficial del podcast ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTO IV: VOCES Y NARRATIVA AUDIOVISUAL -->
+    <section id="voces-reales" class="narrative-band reveal">
+        <span class="section-roman">III. Testimonios en primera persona</span>
+        <h2 class="narrative-title">Recetar hormonas sin explicar lo que viene después</h2>
+
+        <p>
+            Detrás del subregistro estadístico hay decisiones clínicas tomadas a puertas cerradas sin información transparente. Para esta investigación, <strong>Luciana Ávila</strong> compartió su experiencia tras recibir anticonceptivos hormonales durante años como única respuesta ante las molestias menstruales, sin análisis previos ni advertencias sobre el impacto físico y emocional al suspenderlos.
+        </p>
+    </section>
+
+    <div class="voice-pullquote reveal">
+        <blockquote>
+            «Fue prácticamente una receta inmediata frente a las molestias del ciclo. Nadie me habló de análisis hormonales ni de qué esperar en mi estado de ánimo o en mi cuerpo cuando decidiera suspenderlas años después.»
+        </blockquote>
+        <cite>Luciana Ávila • Entrevista documental para Habitar(se)</cite>
+    </div>
+
+    <!-- ENTREVISTA AUDIOVISUAL CON TRANSCRIPCIÓN -->
+    <div class="media-feature reveal">
+        <div class="media-strip">
+            <span class="media-label">Entrevista Audiovisual • Fuente Primaria</span>
+            <h3>Salud pública, uso prolongado de anticonceptivos y derecho a la información</h3>
+            <p class="desc">
+                Testimonio completo de Luciana Ávila sobre la medicalización rutinaria del ciclo menstrual y la necesidad de exigir explicaciones claras antes de iniciar un tratamiento hormonal.
+            </p>
+            <div class="embed-box">
+                <iframe src="https://www.youtube.com/embed/tXd81b7uhbA" title="Entrevista con Luciana Ávila" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="media-actions">
+                <button class="transcript-toggle" onclick="toggleTranscript('trans-luciana')">Leer transcripción completa</button>
+                <a href="https://youtu.be/tXd81b7uhbA" target="_blank" rel="noopener noreferrer">Ver entrevista completa ↗</a>
+            </div>
+            <div id="trans-luciana" class="transcript-content">
+                <p><strong>Periodista (Claudia Karolina García):</strong> Cuando te recetaron por primera vez los anticonceptivos, ¿te explicaron qué exámenes previos debían realizarse o cuáles podían ser los efectos secundarios?</p>
+                <p><strong>Luciana Ávila:</strong> No, fue prácticamente una receta inmediata frente a las molestias del ciclo. Nadie me habló de análisis hormonales ni de qué esperar en mi estado de ánimo o en mi cuerpo cuando decidiera suspenderlos años después.</p>
+                <p><strong>Periodista:</strong> ¿Cómo cambió tu relación con la consulta médica a partir de esa experiencia?</p>
+                <p><strong>Luciana Ávila:</strong> Aprendí que una tiene que llegar informada y pedir explicaciones claras sobre cada medicamento. Normalizar que nos sintamos mal durante meses solo porque nos dicen que «es parte del tratamiento» no es atención integral.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="narrative-band reveal" style="padding-top: 2rem; padding-bottom: 1.5rem;">
+        <p>
+            Esa experiencia dialoga con los hallazgos del documental de <strong>RTVE</strong> sobre la endometriosis, analizado también como parte de este especial. La pieza audiovisual demuestra que el retraso diagnóstico —que promedia entre siete y diez años— no ocurre por falta de tecnología médica, sino por una cultura sanitaria que minimiza el dolor femenino hasta que la enfermedad compromete otros órganos.
+        </p>
+    </section>
+
+    <!-- ANÁLISIS DE VIDEO -->
+    <div class="media-feature reveal">
+        <div class="media-strip">
+            <span class="media-label">Análisis de Video • Crítica Mediática</span>
+            <h3>«Endometriosis: La punta del iceberg» — Cómo narrar el dolor sin estigma</h3>
+            <p class="desc">
+                Lectura crítica del reportaje documental de RTVE sobre el estigma del dolor menstrual y la importancia de la ecografía especializada de mapeo pélvico profundo.
+            </p>
+            <div class="embed-box">
+                <iframe src="https://www.youtube.com/embed/urxsHywRyT0" title="Análisis documental RTVE endometriosis" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="media-actions">
+                <button class="transcript-toggle" onclick="toggleTranscript('trans-analisis')">Leer análisis escrito</button>
+                <a href="https://youtu.be/urxsHywRyT0" target="_blank" rel="noopener noreferrer">Abrir enlace del análisis de video ↗</a>
+            </div>
+            <div id="trans-analisis" class="transcript-content">
+                <p>El documental de RTVE desmonta la idea de que el dolor incapacitante forma parte natural de la menstruación al contrastar las vivencias de pacientes que peregrinaron durante casi una década con la explicación clínica de especialistas en diagnóstico por imagen. Su aporte central es trasladar el problema desde el ámbito privado hacia la responsabilidad de los sistemas públicos de salud.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTO V: PROPUESTAS Y CIERRE -->
+    <section id="horizonte" class="narrative-band reveal">
+        <span class="section-roman">IV. Hacia una deuda saldada</span>
+        <h2 class="narrative-title">Cuatro decisiones para que ninguna mujer vuelva a esperar diez años</h2>
+
+        <p>
+            El propio Ministerio de Salud admite que persisten brechas críticas en el seguimiento nominal de pacientes con lesiones premalignas y en la asignación presupuestal frente al crecimiento de la demanda. Para que la Ley N.° 31868 y la Norma Técnica N.° 236 se traduzcan en atención digna, el sistema sanitario y los medios deben articular cuatro ejes concretos:
+        </p>
+
+        <div class="pillars-list">
+            <div class="pillar-row reveal">
+                <span class="pillar-num">01</span>
+                <div>
+                    <h4>Tamizaje descentralizado y brigadas interculturales</h4>
+                    <p>Llevar las pruebas moleculares de VPH (incluida la autotoma), las mamografías y las ecografías especializadas hasta las regiones amazónicas y rurales con mayor mortalidad.</p>
+                </div>
+            </div>
+            <div class="pillar-row reveal">
+                <span class="pillar-num">02</span>
+                <div>
+                    <h4>Registro nominal único entre Minsa y EsSalud</h4>
+                    <p>Implementar la base de datos de pacientes prevista desde el debate de la Ley N.° 31868 para que ninguna mujer con un hallazgo sospechoso o lesión premaligna quede sin seguimiento.</p>
+                </div>
+            </div>
+            <div class="pillar-row reveal">
+                <span class="pillar-num">03</span>
+                <div>
+                    <h4>Presupuesto proporcional a la demanda real</h4>
+                    <p>Reducir las esperas de hasta cinco meses en consulta especializada y capacitar al primer nivel de atención para identificar signos tempranos de endometriosis sin desestimar los síntomas.</p>
+                </div>
+            </div>
+            <div class="pillar-row reveal">
+                <span class="pillar-num">04</span>
+                <div>
+                    <h4>Educación menstrual y periodismo con evidencia</h4>
+                    <p>Integrar educación en salud sexual y reproductiva desde la escuela y sostener una divulgación periodística rigurosa, en español y lenguas originarias, que derrumbe mitos clínicos.</p>
+                </div>
+            </div>
+        </div>
+
+        <figure class="editorial-photo" style="margin: 3rem 0;">
+            <div class="img-crop" style="height: 390px;">
+                <img src="https://ginecologasperu.com/wp-content/uploads/2024/12/atencion-ginecologica-integral-en-lima.jpg" alt="Atención ginecológica integral en Lima">
+            </div>
+            <figcaption>
+                Garantizar una atención ginecológica integral y libre de prejuicios en Lima y las regiones es indispensable para que cada consulta permita prevenir, diagnosticar a tiempo y decidir con autonomía.
+                <span class="photo-credit">Foto: Ginecólogas Perú — ginecologasperu.com</span>
+            </figcaption>
+        </figure>
+
+        <p>
+            Cuando los registros oficiales muestran cero diagnósticos juveniles de endometriosis en todo un año o cuando siete familias pierden cada día a una mujer por un cáncer prevenible, el problema deja de ser una suma de casos aislados. Reconocer que el dolor incapacitante es una señal clínica —y no un destino femenino— es el primer paso para que la medicina en el Perú deje de normalizar lo que siempre debió investigar.
+        </p>
+    </section>
+
+    <!-- BIBLIOGRAFÍA Y FUENTES VERIFICADAS EN APA 7 -->
+    <section id="bibliografia" class="sources-section">
+        <div class="sources-inner">
+            <h2>Fuentes documentales verificadas (APA 7)</h2>
+            <p class="note">
+                Respaldo estadístico, normativo y clínico utilizado en esta investigación periodística.
+            </p>
+            <ol class="apa-refs">
+                <li>
+                    Oficina de Estadística e Informática, Hospital Público de Lima (HIS MINSA). (2026). <em>Consulta externa: Estadísticas médicas, periodo enero–diciembre 2025</em> [Presentación en PDF]. Gobierno del Perú. <a href="https://cdn.www.gob.pe/uploads/document/file/8042939/6752868-consulta-externa_ene-dic2025-medico.pdf" target="_blank" rel="noopener noreferrer">https://cdn.www.gob.pe/uploads/document/file/8042939/6752868-consulta-externa_ene-dic2025-medico.pdf</a>
+                </li>
+                <li>
+                    Ministerio de Salud. (2025). <em>Resolución Ministerial N.° 665-2025-MINSA: Aprueban la NTS N.° 236-MINSA/DGIESP-2025, Norma Técnica de Salud «Diagnóstico y Tratamiento Temprano de la Endometriosis»</em>. Gobierno del Perú. <a href="https://www.gob.pe/institucion/minsa/normas-legales/7269101-665-2025-minsa" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/minsa/normas-legales/7269101-665-2025-minsa</a>
+                </li>
+                <li>
+                    Ministerio de Salud. (2026, 26 de marzo). <em>Minsa garantiza diagnóstico temprano y atención integral de la endometriosis gracias a norma técnica</em> [Nota de prensa]. Gobierno del Perú. <a href="https://www.gob.pe/institucion/minsa/noticias/1371418-minsa-garantiza-diagnostico-temprano-y-atencion-integral-de-la-endometriosis-gracias-a-norma-tecnica" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/minsa/noticias/1371418-minsa-garantiza-diagnostico-temprano-y-atencion-integral-de-la-endometriosis-gracias-a-norma-tecnica</a>
+                </li>
+                <li>
+                    Congreso de la República. (2023, 29 de junio). <em>Aprueban promover tratamiento temprano de la endometriosis en el país</em> [Nota de prensa]. <a href="https://comunicaciones.congreso.gob.pe/noticias/aprueban-promover-tratamiento-temprano-de-la-endometriosis-en-el-pais/" target="_blank" rel="noopener noreferrer">https://comunicaciones.congreso.gob.pe/noticias/aprueban-promover-tratamiento-temprano-de-la-endometriosis-en-el-pais/</a>
+                </li>
+                <li>
+                    Congreso de la República. (2023, 6 de julio). <em>Comisión Permanente aprobó en segunda votación iniciativa para atención temprana de la endometriosis</em> [Nota de prensa]. <a href="https://comunicaciones.congreso.gob.pe/noticias/comision-permanente-aprobo-en-segunda-votacion-iniciativa-para-atencion-temprana-de-la-endometriosis/" target="_blank" rel="noopener noreferrer">https://comunicaciones.congreso.gob.pe/noticias/comision-permanente-aprobo-en-segunda-votacion-iniciativa-para-atencion-temprana-de-la-endometriosis/</a>
+                </li>
+                <li>
+                    Congreso de la República. (2022). <em>Proyecto de Ley 4586/2022-CR: Ley de Endometriosis</em> [Proyecto de ley]. Portal del Congreso de la República del Perú.
+                </li>
+                <li>
+                    Congreso de la República. (2023). <em>Ley N.° 31868: Ley que promueve el acceso al diagnóstico y tratamiento temprano de la endometriosis en el país</em>. El Peruano / Biblioteca del Congreso. <a href="https://www.congreso.gob.pe/Docs/biblioteca/files/resumen/re31868.pdf" target="_blank" rel="noopener noreferrer">https://www.congreso.gob.pe/Docs/biblioteca/files/resumen/re31868.pdf</a>
+                </li>
+                <li>
+                    Instituto de Evaluación de Tecnologías en Salud e Investigación. (2022). <em>Guía de práctica clínica para el diagnóstico y tratamiento de la endometriosis sintomática en mujeres en edad reproductiva en el Seguro Social de Salud (EsSalud): Versión corta</em>. EsSalud. <a href="https://ietsi.essalud.gob.pe/wp-content/uploads/2022/08/V.-Corta_Endometriosis.pdf" target="_blank" rel="noopener noreferrer">https://ietsi.essalud.gob.pe/wp-content/uploads/2022/08/V.-Corta_Endometriosis.pdf</a>
+                </li>
+                <li>
+                    Defensoría del Pueblo. (2020). <em>Violencia obstétrica en el Perú</em> (Informe de Adjuntía N.° 023-2020-DP/ADM). <a href="https://www.defensoria.gob.pe/wp-content/uploads/2020/12/Violencia-obst%C3%A9trica.pdf" target="_blank" rel="noopener noreferrer">https://www.defensoria.gob.pe/wp-content/uploads/2020/12/Violencia-obst%C3%A9trica.pdf</a>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Claudia Karolina García Ccolque</h4>
+                <p>karolina302005@gmail.com</p>
+                <p>Facultad de Comunicaciones — Universidad Privada del Norte (UPN)</p>
+                <p>Taller de Periodismo Especializado • Lima, Perú — 2026</p>
+            </div>
+            <div>
+                <h4>Habitar(se)</h4>
+                <a href="https://www.instagram.com/habitars3/" target="_blank" rel="noopener noreferrer">Instagram @habitars3</a>
+                <a href="https://www.tiktok.com/@habitars3" target="_blank" rel="noopener noreferrer">TikTok @habitars3</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Barra de progreso de lectura
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('progress-fill').style.width = scrolled + '%';
+        });
+
+        // 2. Animación de entrada progresiva (Reveal on scroll)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 3. Scrollytelling del panel fijo de datos HIS MINSA
+        const stickyKicker = document.getElementById('sticky-kicker');
+        const stickyNumber = document.getElementById('sticky-number');
+        const stickyTitle = document.getElementById('sticky-title');
+        const stickyBar = document.getElementById('sticky-bar');
+        const stickySource = document.getElementById('sticky-source');
+        const scrollySteps = document.querySelectorAll('.scrolly-step');
+
+        const scrollyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    scrollySteps.forEach(step => step.classList.remove('is-active'));
+                    const activeStep = entry.target;
+                    activeStep.classList.add('is-active');
+
+                    stickyKicker.textContent = activeStep.getAttribute('data-kicker');
+                    stickyNumber.textContent = activeStep.getAttribute('data-number');
+                    stickyTitle.textContent = activeStep.getAttribute('data-title');
+                    stickyBar.style.width = activeStep.getAttribute('data-bar');
+                    stickySource.textContent = activeStep.getAttribute('data-source');
+
+                    stickyNumber.classList.remove('accent-pink', 'accent-coral');
+                    const colorClass = activeStep.getAttribute('data-color');
+                    if (colorClass) stickyNumber.classList.add(colorClass);
+                }
+            });
+        }, { threshold: 0.55 });
+
+        scrollySteps.forEach(step => scrollyObserver.observe(step));
+
+        // 4. Desplegables de transcripción
+        function toggleTranscript(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
